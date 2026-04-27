@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Flow — Interactive Fluency Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0D0E1A;
+  --ink2: #1a1b2e;
+  --violet: #6B4EFF;
+  --violet-light: #8B72FF;
+  --violet-dim: rgba(107,78,255,0.12);
+  --violet-glow: rgba(107,78,255,0.25);
+  --cream: #F7F5F0;
+  --cream2: #EFEDE8;
+  --mist: #F0EFF8;
+  --text: #0D0E1A;
+  --text2: #5a5a72;
+  --text3: #9898b0;
+  --white: #ffffff;
+  --r: 16px;
+  --rl: 24px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── TYPOGRAPHY ── */
+.display { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; }
+.heading  { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.label    { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 68px;
+  background: rgba(247,245,240,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.nav-logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800; font-size: 22px; letter-spacing: -0.04em;
+  color: var(--ink); text-decoration: none;
+  display: flex; align-items: center; gap: 2px;
+}
+.nav-logo .w-letter { color: var(--violet); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { font-size: 14px; font-weight: 500; color: var(--text2); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--violet); color: var(--white);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700; font-size: 14px;
+  padding: 10px 22px; border-radius: 30px;
+  text-decoration: none; transition: all .2s;
+  box-shadow: 0 4px 16px rgba(107,78,255,0.3);
+}
+.nav-cta:hover { background: var(--violet-light); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(107,78,255,0.4); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 100px 48px 60px;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hero background texture */
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 50%, rgba(107,78,255,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(107,78,255,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Noise grain overlay */
+#hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-left { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(107,78,255,0.15);
+  border: 1px solid rgba(107,78,255,0.3);
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-size: 12px; font-weight: 500;
+  color: #b8a8ff;
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+}
+.hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: #7c63ff; animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+.hero-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: clamp(40px, 5vw, 62px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.hero-title .accent { color: var(--violet-light); }
+
+.hero-desc {
+  font-size: 17px; font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.65;
+  max-width: 420px;
+  margin-bottom: 40px;
+}
+
+.hero-buttons { display: flex; gap: 14px; align-items: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--violet); color: var(--white);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700; font-size: 15px;
+  padding: 14px 28px; border-radius: 30px;
+  text-decoration: none; transition: all .2s;
+  box-shadow: 0 8px 28px rgba(107,78,255,0.4);
+}
+.btn-primary:hover { background: var(--violet-light); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(107,78,255,0.5); }
+.btn-primary svg { transition: transform .2s; }
+.btn-primary:hover svg { transform: translateX(3px); }
+
+.btn-ghost-light {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.75);
+  font-weight: 500; font-size: 15px;
+  padding: 14px 24px; border-radius: 30px;
+  text-decoration: none; transition: all .2s;
+  backdrop-filter: blur(8px);
+}
+.btn-ghost-light:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+
+/* ── HERO RIGHT — 3D CARDS ── */
+.hero-right {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; gap: 16px;
+  align-items: flex-end;
+}
+
+.game-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 18px 20px;
+  backdrop-filter: blur(20px);
+  transform-style: preserve-3d;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05) inset;
+  transition: transform .3s ease, box-shadow .3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.game-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+.game-card:hover { transform: translateY(-4px) rotateX(2deg); box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08) inset; }
+
+.card-where { width: 260px; align-self: flex-start; animation: floatA 5s ease-in-out infinite; }
+.card-squeeze { width: 300px; animation: floatB 6s ease-in-out infinite; }
+.card-direction { width: 280px; align-self: flex-start; animation: floatC 4.5s ease-in-out infinite; }
+
+@keyframes floatA { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-10px) rotate(-1deg)} }
+@keyframes floatB { 0%,100%{transform:translateY(0) rotate(1deg)} 50%{transform:translateY(-14px) rotate(1deg)} }
+@keyframes floatC { 0%,100%{transform:translateY(0) rotate(-0.5deg)} 50%{transform:translateY(-8px) rotate(-0.5deg)} }
+
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.card-game-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 14px; color: var(--white); }
+.card-counter { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.4); }
+.card-subtitle { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 14px; }
+
+/* Where Am I card */
+.city-illustration {
+  height: 70px;
+  background: linear-gradient(135deg, #1a3a5c 0%, #0e2340 100%);
+  border-radius: 12px;
+  display: flex; align-items: flex-end; justify-content: center;
+  overflow: hidden; padding: 0 8px;
+  position: relative;
+}
+.city-illustration::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background: linear-gradient(to top, rgba(107,78,255,0.3), transparent);
+}
+.building { background: #2a5298; border-radius: 3px 3px 0 0; margin: 0 2px; }
+.b1{width:18px;height:50px}.b2{width:22px;height:38px}.b3{width:16px;height:62px}.b4{width:20px;height:44px}.b5{width:14px;height:30px}.b6{width:24px;height:55px}
+.player-avatars { display: flex; margin-top: 10px; }
+.avatar { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.2); margin-left: -6px; font-size: 10px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #6B4EFF, #9B72FF); }
+
+/* Squeeze It card */
+.squeeze-q { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 12px; }
+.squeeze-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sq-opt {
+  padding: 8px 12px; border-radius: 10px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.05);
+  cursor: default;
+}
+.sq-opt.correct { background: rgba(107,78,255,0.25); border-color: rgba(107,78,255,0.5); color: #c4b4ff; }
+.progress-mini { height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 12px; overflow: hidden; }
+.progress-mini-fill { height: 100%; width: 60%; background: linear-gradient(90deg, var(--violet), var(--violet-light)); border-radius: 2px; }
+
+/* Direction Race card */
+.map-preview {
+  height: 68px;
+  background: linear-gradient(135deg, #1a3324 0%, #0f2518 100%);
+  border-radius: 12px;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.map-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.map-pin {
+  position: absolute;
+  width: 20px; height: 20px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.pin-start { background: #4ade80; top: 20px; left: 40px; }
+.pin-end   { background: #f87171; bottom: 16px; right: 40px; }
+.map-path {
+  position: absolute;
+  width: 60%; height: 2px;
+  background: linear-gradient(90deg, #4ade80, #f87171);
+  left: 50%; top: 50%; transform: translate(-50%,-50%);
+  border-radius: 1px;
+}
+
+/* ── SECTION COMMON ── */
+section { padding: 100px 48px; }
+.section-label { text-align: center; margin-bottom: 12px; }
+.section-title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(28px, 3vw, 38px); text-align: center; letter-spacing: -0.02em; margin-bottom: 60px; color: var(--ink); }
+
+/* ── FEATURES (3 col) ── */
+#features { background: var(--white); }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.feature-item {
+  padding: 40px 36px;
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--white);
+  transition: background .2s;
+}
+.feature-item:hover { background: var(--mist); }
+.feature-icon-wrap {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--violet-dim);
+  font-size: 22px;
+}
+.feature-title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 17px; color: var(--ink); }
+.feature-desc { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+/* ── ACTIVITIES ── */
+#activities { background: var(--cream); }
+.activities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.activity-card {
+  background: var(--white);
+  border-radius: var(--rl);
+  overflow: hidden;
+  transition: all .25s;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.activity-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+
+.activity-thumb {
+  height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.thumb-where-am   { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.thumb-squeeze    { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); }
+.thumb-direction  { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+.thumb-trace      { background: linear-gradient(135deg, #fef9c3, #fde68a); }
+
+/* 3D thumb illustrations */
+.thumb-icon { font-size: 56px; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15)); transition: transform .3s; }
+.activity-card:hover .thumb-icon { transform: scale(1.1) translateY(-4px); }
+
+.activity-body { padding: 20px; }
+.activity-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 6px; color: var(--ink); }
+.activity-desc { font-size: 13px; color: var(--text2); line-height: 1.55; margin-bottom: 14px; }
+.activity-link { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: gap .2s; }
+.activity-card:hover .activity-link { gap: 8px; }
+
+/* ── QUOTE BAND ── */
+#quote {
+  background: var(--ink);
+  padding: 80px 48px;
+}
+.quote-inner {
+  max-width: 900px; margin: 0 auto;
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 48px; align-items: center;
+}
+.quote-mark {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 120px; line-height: 0.7;
+  color: var(--violet); opacity: 0.4;
+  font-weight: 800;
+  user-select: none;
+}
+.quote-text { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(20px, 2.5vw, 28px); font-weight: 600; color: var(--white); letter-spacing: -0.01em; line-height: 1.35; }
+.quote-text em { color: var(--violet-light); font-style: normal; }
+.quote-sub { font-size: 14px; color: rgba(255,255,255,0.4); margin-top: 12px; font-weight: 400; }
+.quote-shapes { display: flex; gap: 12px; align-items: center; }
+.shape-sphere {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9b7cff, #4a30cc);
+  box-shadow: 0 8px 24px rgba(107,78,255,0.5);
+}
+.shape-cube {
+  border-radius: 8px;
+  background: linear-gradient(135deg, #7c5cff, #3d1fa8);
+  box-shadow: 0 8px 24px rgba(107,78,255,0.4);
+}
+.sp1{width:40px;height:40px}.sp2{width:24px;height:24px}.sc1{width:36px;height:36px}
+
+/* ── ECOSYSTEM ── */
+#ecosystem { background: var(--white); }
+.eco-inner { max-width: 800px; margin: 0 auto; }
+.eco-track {
+  display: flex; align-items: stretch; gap: 0;
+  background: var(--cream2);
+  border-radius: var(--rl);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.eco-item {
+  flex: 1; padding: 28px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  text-align: center; position: relative;
+  transition: background .2s;
+}
+.eco-item:not(:last-child)::after {
+  content: '—';
+  position: absolute; right: -4px; top: 50%; transform: translateY(-50%);
+  color: rgba(0,0,0,0.15); font-size: 14px; z-index: 1;
+}
+.eco-item.active {
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--violet);
+  border-radius: var(--r);
+  z-index: 1;
+}
+.eco-logo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.03em; }
+.eco-label { font-size: 11px; color: var(--text3); font-weight: 500; line-height: 1.3; }
+.eco-item.active .eco-label { color: var(--violet); font-weight: 600; }
+
+/* ── CTA BAND ── */
+#cta {
+  background: var(--ink2);
+  padding: 80px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px;
+}
+.cta-left h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px,3vw,36px); font-weight: 800; color: var(--white); letter-spacing: -0.02em; margin-bottom: 8px; }
+.cta-left p { font-size: 15px; color: rgba(255,255,255,0.45); font-weight: 300; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 32px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-logo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.04em; color: rgba(255,255,255,0.4); }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+.reveal-d4 { transition-delay: .4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; padding: 90px 24px 60px; }
+  .hero-right { align-items: flex-start; }
+  section { padding: 70px 24px; }
+  .features-grid { grid-template-columns: 1fr; gap: 0; }
+  .activities-grid { grid-template-columns: 1fr 1fr; }
+  .eco-track { flex-direction: column; }
+  .eco-item::after { display: none; }
+  #cta { flex-direction: column; text-align: center; padding: 60px 24px; }
+  .quote-inner { grid-template-columns: 1fr; }
+  .quote-mark, .quote-shapes { display: none; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+@media (max-width: 600px) {
+  .activities-grid { grid-template-columns: 1fr; }
+  .hero-buttons { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">FLO<span class="w-letter">W</span></a>
+  <div class="nav-links">
+    <a href="#activities">Activities</a>
+    <a href="#features">How it works</a>
+    <a href="#ecosystem">For Teachers</a>
+    <a href="#">Resources</a>
+    <a href="#">About</a>
+  </div>
+  <a href="#" class="nav-cta">Explore Activities</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      Part of the Siaris Learning Ecosystem
+    </div>
+    <h1 class="hero-title">
+      Interactive <span class="accent">fluency</span><br/>
+      practice for modern<br/>
+      English classrooms.
+    </h1>
+    <p class="hero-desc">Speaking games, live challenges, and communication tools designed to make fluency genuinely engaging — for teachers and students alike.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-primary">
+        Explore Activities
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="btn-ghost-light">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><path d="M6.5 5.5l4 2.5-4 2.5V5.5z" fill="rgba(255,255,255,0.7)"/></svg>
+        Watch Demo
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+
+    <!-- Where Am I? -->
+    <div class="game-card card-where">
+      <div class="card-header">
+        <span class="card-game-name">Where Am I?</span>
+      </div>
+      <div class="card-subtitle">Describe the place · Ask questions</div>
+      <div class="city-illustration">
+        <div class="building b5"></div>
+        <div class="building b2"></div>
+        <div class="building b3"></div>
+        <div class="building b1"></div>
+        <div class="building b6"></div>
+        <div class="building b4"></div>
+        <div class="building b2"></div>
+      </div>
+      <div class="player-avatars" style="margin-top:10px">
+        <div class="avatar">A</div><div class="avatar">B</div><div class="avatar">C</div><div class="avatar" style="background:linear-gradient(135deg,#D4603A,#e87a50)">D</div>
+      </div>
+    </div>
+
+    <!-- Squeeze It -->
+    <div class="game-card card-squeeze">
+      <div class="card-header">
+        <span class="card-game-name">Squeeze It</span>
+        <span class="card-counter">12 / 20</span>
+      </div>
+      <div class="squeeze-q">Which word means "journey"?</div>
+      <div class="squeeze-opts">
+        <div class="sq-opt">trip</div>
+        <div class="sq-opt correct">map</div>
+        <div class="sq-opt">bag</div>
+        <div class="sq-opt">ticket</div>
+      </div>
+      <div class="progress-mini"><div class="progress-mini-fill"></div></div>
+    </div>
+
+    <!-- Direction Race -->
+    <div class="game-card card-direction">
+      <div class="card-header">
+        <span class="card-game-name">Direction Race</span>
+      </div>
+      <div class="card-subtitle">Give and follow directions</div>
+      <div class="map-preview">
+        <div class="map-grid"></div>
+        <div class="map-path"></div>
+        <div class="map-pin pin-start"></div>
+        <div class="map-pin pin-end"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <p class="label section-label">Designed for real classroom interaction</p>
+  <h2 class="section-title">Everything you need<br/>to build fluency.</h2>
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <div class="feature-icon-wrap">🎮</div>
+      <div class="feature-title">Speaking Games</div>
+      <div class="feature-desc">Structured games that promote spontaneous communication and real-time language use without artificial pressure.</div>
+    </div>
+    <div class="feature-item reveal reveal-d1">
+      <div class="feature-icon-wrap">⚡</div>
+      <div class="feature-title">Live Challenges</div>
+      <div class="feature-desc">Timed speaking and vocabulary activities that create dynamic, competitive practice moments in any classroom.</div>
+    </div>
+    <div class="feature-item reveal reveal-d2">
+      <div class="feature-icon-wrap">🔧</div>
+      <div class="feature-title">Interactive Tools</div>
+      <div class="feature-desc">Flexible classroom tools built to support fluency development — integrated directly with Kdemia and Synaptix.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <p class="label section-label">Activities students actually enjoy</p>
+  <h2 class="section-title">Four ways to practice.<br/>One thing in common: fluency.</h2>
+  <div class="activities-grid">
+
+    <div class="activity-card reveal">
+      <div class="activity-thumb thumb-where-am">
+        <div class="thumb-icon">📍</div>
+      </div>
+      <div class="activity-body">
+        <div class="activity-name">Where Am I?</div>
+        <div class="activity-desc">Describe locations and ask strategic yes/no questions to figure out where you are on the map.</div>
+        <a href="#" class="activity-link">Learn more →</a>
+      </div>
+    </div>
+
+    <div class="activity-card reveal reveal-d1">
+      <div class="activity-thumb thumb-squeeze">
+        <div class="thumb-icon">🔔</div>
+      </div>
+      <div class="activity-body">
+        <div class="activity-name">Squeeze It</div>
+        <div class="activity-desc">Fast-paced quiz challenges for vocabulary review and recall — competitive and instantly engaging.</div>
+        <a href="#" class="activity-link">Learn more →</a>
+      </div>
+    </div>
+
+    <div class="activity-card reveal reveal-d2">
+      <div class="activity-thumb thumb-direction">
+        <div class="thumb-icon">🚦</div>
+      </div>
+      <div class="activity-body">
+        <div class="activity-name">Direction Race</div>
+        <div class="activity-desc">Practice giving and following directions in real time — builds listening and speaking simultaneously.</div>
+        <a href="#" class="activity-link">Learn more →</a>
+      </div>
+    </div>
+
+    <div class="activity-card reveal reveal-d3">
+      <div class="activity-thumb thumb-trace">
+        <div class="thumb-icon">✏️</div>
+      </div>
+      <div class="activity-body">
+        <div class="activity-name">Trace It</div>
+        <div class="activity-desc">Build fluency through guided description tasks — students describe, partners draw, everyone speaks.</div>
+        <a href="#" class="activity-link">Learn more →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<section id="quote">
+  <div class="quote-inner">
+    <div class="quote-mark">"</div>
+    <div>
+      <div class="quote-text">Built on <em>communication</em>, not memorization.<br/>Every activity inside Flow is designed around one principle: fluency develops through <em>meaningful use</em>, not passive repetition.</div>
+      <div class="quote-sub">Siaris Flow · Design philosophy</div>
+    </div>
+    <div class="quote-shapes">
+      <div class="shape-sphere sp1"></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="shape-sphere sp2"></div>
+        <div class="shape-cube sc1"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem">
+  <p class="label section-label reveal">Part of the Siaris Learning Ecosystem</p>
+  <h2 class="section-title reveal">Every tool. One ecosystem.</h2>
+  <div class="eco-inner">
+    <div class="eco-track reveal">
+
+      <div class="eco-item">
+        <div class="eco-logo" style="color:#6B4EFF">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="margin-bottom:2px"><polygon points="10,2 18,7 18,13 10,18 2,13 2,7" fill="none" stroke="#6B4EFF" stroke-width="1.5"/><polygon points="10,6 14,8.5 14,11.5 10,14 6,11.5 6,8.5" fill="#6B4EFF" opacity="0.3"/></svg>
+          Synaptix
+        </div>
+        <div class="eco-label">Review &amp; Input</div>
+      </div>
+
+      <div class="eco-item active">
+        <div class="eco-logo" style="font-size:18px">FLO<span style="color:var(--violet)">W</span></div>
+        <div class="eco-label">Live Fluency Practice</div>
+      </div>
+
+      <div class="eco-item">
+        <div class="eco-logo" style="font-size:15px"><span style="color:#E8B84B;font-style:italic">i</span>nly</div>
+        <div class="eco-label">Reading &amp; Reflection</div>
+      </div>
+
+      <div class="eco-item">
+        <div class="eco-logo" style="font-size:13px">
+          <svg width="16" height="16" viewBox="0 0 16 16" style="margin-right:3px;vertical-align:middle"><path d="M8 1C4.13 1 1 4.13 1 8s3.13 7 7 7 7-3.13 7-7S11.87 1 8 1z" fill="none" stroke="#6B4EFF" stroke-width="1.2"/><path d="M5 8c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3-3-1.34-3-3z" fill="#6B4EFF" opacity="0.4"/></svg>
+          Fonobridge
+        </div>
+        <div class="eco-label">Pronunciation Training</div>
+      </div>
+
+      <div class="eco-item">
+        <div class="eco-logo" style="font-size:14px">
+          <svg width="16" height="16" viewBox="0 0 16 16" style="margin-right:3px;vertical-align:middle"><rect x="2" y="2" width="5" height="5" rx="1" fill="#6B4EFF" opacity="0.5"/><rect x="9" y="2" width="5" height="5" rx="1" fill="#6B4EFF" opacity="0.3"/><rect x="2" y="9" width="5" height="5" rx="1" fill="#6B4EFF" opacity="0.3"/><rect x="9" y="9" width="5" height="5" rx="1" fill="#6B4EFF" opacity="0.5"/></svg>
+          Kdemia
+        </div>
+        <div class="eco-label">Teacher Management</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="padding:80px 48px">
+  <div class="cta-left">
+    <h2>Bring more flow to your classroom.</h2>
+    <p>Engage students. Boost fluency. Make every class count.</p>
+  </div>
+  <a href="#" class="btn-primary" style="white-space:nowrap;font-size:16px;padding:16px 32px">
+    Get Access →
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FLO<span style="color:rgba(107,78,255,0.5)">W</span></div>
+  <div class="footer-copy">© 2026 Siaris Flow · Part of the Siaris Learning Ecosystem</div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 40) nav.style.boxShadow = '0 4px 32px rgba(0,0,0,0.08)';
+  else nav.style.boxShadow = 'none';
+});
+</script>
+</body>
+</html>

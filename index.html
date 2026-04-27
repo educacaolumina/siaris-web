@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siaris Educação — Construir conhecimento através da curiosidade</title>
+<meta name="description" content="Ecossistema educacional baseado em ciência. Open Journey, Siaris Flow, FonoBridge, Synaptix e mais.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #1B3A6B; --navy-mid: #2A5298; --navy-light: #4A7EC7;
+  --blue-soft: #EEF4FC; --amber: #BA7517; --amber-light: #F5C462;
+  --amber-pale: #FEF7E6; --off-white: #F5F3EE; --graphite: #2C2C2A;
+  --text-mid: #555550; --text-soft: #888880; --white: #FFFFFF;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--graphite); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6vw; height: 76px;
+  background: rgba(245,243,238,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(27,58,107,0.08);
+}
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 29px; font-weight: 600; color: var(--navy); letter-spacing: 0.04em; text-decoration: none; }
+.logo span { font-weight: 300; font-style: italic; color: var(--navy-light); }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a { font-size: 15px; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--navy); }
+.nav-cta { background: var(--amber) !important; color: var(--white) !important; padding: 9px 22px !important; border-radius: 6px; font-weight: 500 !important; }
+.nav-cta:hover { background: #9B6010 !important; }
+
+/* HERO */
+.hero { background: var(--navy); padding-top: 68px; position: relative; overflow: hidden; }
+.hero-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+.hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; min-height: calc(100vh - 68px);
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 5vw 80px 8vw;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13);
+  color: rgba(255,255,255,0.65); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 20px; margin-bottom: 36px; width: fit-content;
+}
+.hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber-light); display: block; }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 4.2vw, 62px); font-weight: 300;
+  color: var(--white); line-height: 1.12; letter-spacing: -0.01em; margin-bottom: 24px;
+}
+.hero-title em { font-style: italic; color: var(--amber-light); }
+.hero-sub { font-size: 18px; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 440px; margin-bottom: 48px; }
+.hero-philosophy {
+  display: flex; flex-direction: column; gap: 16px;
+  padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.08);
+}
+.phil-item { display: flex; align-items: flex-start; gap: 14px; }
+.phil-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; margin-top: 7px; }
+.phil-text { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+.phil-text strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+/* HERO RIGHT — ecosystem cards */
+.hero-right {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 6vw 80px 5vw; gap: 0;
+}
+.eco-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 20px; font-weight: 500; }
+.eco-grid { display: flex; flex-direction: column; gap: 10px; }
+.eco-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px; padding: 18px 22px;
+  display: flex; align-items: center; gap: 18px;
+  text-decoration: none; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.eco-card:hover { background: rgba(255,255,255,0.10); border-color: rgba(186,117,23,0.35); transform: translateX(4px); }
+.eco-card-icon { width: 40px; height: 40px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.eco-card-icon.blue { background: rgba(74,126,199,0.25); }
+.eco-card-icon.amber { background: rgba(186,117,23,0.25); }
+.eco-card-icon.teal { background: rgba(29,158,117,0.20); }
+.eco-card-body { flex: 1; }
+.eco-card-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-light); font-weight: 500; margin-bottom: 3px; }
+.eco-card-name { font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 2px; }
+.eco-card-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.4; }
+.eco-card-arrow { font-size: 16px; color: rgba(255,255,255,0.25); transition: color 0.2s, transform 0.2s; }
+.eco-card:hover .eco-card-arrow { color: var(--amber-light); transform: translateX(3px); }
+.eco-card.coming { opacity: 0.5; cursor: default; pointer-events: none; }
+.eco-card.coming:hover { transform: none; }
+
+/* PHILOSOPHY SECTION */
+.philosophy-section {
+  padding: 100px 8vw;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.section-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 14px; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 3.2vw, 48px); font-weight: 300; line-height: 1.15; color: var(--navy); margin-bottom: 16px; }
+.section-title em { font-style: italic; color: var(--navy-light); }
+.section-sub { font-size: 18px; color: var(--text-mid); line-height: 1.8; }
+.phil-pillars { display: flex; flex-direction: column; gap: 0; }
+.pillar {
+  display: flex; gap: 24px; padding: 28px 0;
+  border-bottom: 1px solid rgba(27,58,107,0.08);
+}
+.pillar:first-child { padding-top: 0; }
+.pillar:last-child { border-bottom: none; }
+.pillar-num { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: rgba(27,58,107,0.12); line-height: 1; flex-shrink: 0; width: 48px; }
+.pillar-name { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 5px; }
+.pillar-text { font-size: 15px; color: var(--text-soft); line-height: 1.65; }
+
+/* ECOSYSTEM FULL */
+.ecosystem-section { background: var(--navy); padding: 100px 8vw; position: relative; overflow: hidden; }
+.ecosystem-section .section-eyebrow { color: var(--amber-light); }
+.ecosystem-section .section-title { color: var(--white); }
+.ecosystem-section .section-sub { color: rgba(255,255,255,0.55); max-width: 520px; margin-bottom: 56px; }
+.eco-full-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.eco-full-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px; padding: 32px 28px;
+  text-decoration: none; display: block;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  position: relative;
+}
+.eco-full-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(186,117,23,0.35); transform: translateY(-3px); }
+.eco-full-card.coming-soon { opacity: 0.45; pointer-events: none; }
+.eco-full-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber-light); font-weight: 500; margin-bottom: 10px; }
+.eco-full-name { font-size: 19px; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+.eco-full-desc { font-size: 14px; color: rgba(255,255,255,0.50); line-height: 1.65; margin-bottom: 20px; }
+.eco-full-link { font-size: 12px; color: var(--amber-light); display: flex; align-items: center; gap: 6px; }
+.eco-full-card:hover .eco-full-link { gap: 10px; }
+.eco-badge { position: absolute; top: 18px; right: 18px; font-size: 10px; letter-spacing: 0.08em; color: rgba(255,255,255,0.30); border: 1px solid rgba(255,255,255,0.12); padding: 3px 10px; border-radius: 20px; }
+
+/* METHOD TEASER */
+.method-teaser { padding: 100px 8vw; background: var(--off-white); }
+.method-teaser-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.method-badge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.method-badge {
+  background: var(--white); border-radius: 12px; padding: 20px 18px;
+  border: 1px solid rgba(27,58,107,0.07);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.method-badge:hover { border-color: rgba(186,117,23,0.3); transform: translateY(-2px); }
+.method-badge-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; font-weight: 500; }
+.method-badge-name { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 3px; }
+.method-badge-ref { font-size: 12px; color: var(--text-soft); }
+.btn-primary { background: var(--amber); color: var(--white); padding: 14px 32px; border-radius: 6px; font-size: 15px; font-weight: 500; text-decoration: none; display: inline-block; transition: background 0.2s, transform 0.15s; border: none; cursor: pointer; }
+.btn-primary:hover { background: #9B6010; transform: translateY(-1px); }
+.btn-ghost-navy { background: transparent; color: var(--navy); padding: 14px 28px; border-radius: 6px; border: 1px solid rgba(27,58,107,0.25); font-size: 15px; text-decoration: none; display: inline-block; transition: border-color 0.2s; }
+.btn-ghost-navy:hover { border-color: var(--navy); }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+
+/* FOOTER */
+footer { background: var(--graphite); padding: 56px 8vw 32px; }
+.footer-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 48px; }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--white); letter-spacing: 0.04em; margin-bottom: 10px; }
+.footer-logo span { font-weight: 300; font-style: italic; color: rgba(255,255,255,0.35); }
+.footer-tagline { font-size: 14px; color: rgba(255,255,255,0.30); max-width: 220px; line-height: 1.65; }
+.footer-col h4 { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.30); margin-bottom: 16px; font-weight: 500; }
+.footer-col a { display: block; font-size: 15px; color: rgba(255,255,255,0.50); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--amber-light); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.22); }
+.footer-badge { font-size: 11px; color: rgba(255,255,255,0.22); letter-spacing: 0.05em; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+.delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.25s; } .delay-3 { animation-delay: 0.4s; }
+
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 60px 6vw 48px; }
+  .hero-right { padding: 40px 6vw 60px; }
+  .philosophy-section { grid-template-columns: 1fr; gap: 48px; }
+  .method-teaser-inner { grid-template-columns: 1fr; gap: 48px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="siaris_index.html" class="logo">Siaris<span>educação</span></a>
+  <div class="nav-links">
+    <a href="#filosofia">Filosofia</a>
+    <a href="#ecossistema">Ecossistema</a>
+    <a href="#pontes">Pontes</a>
+    <a href="openjourney.html" class="nav-cta">Open Journey</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+
+    <div class="hero-left">
+      <div class="hero-tag fade-up">Educação como ponte real de transformação · Est. 2025</div>
+      <h1 class="hero-title fade-up delay-1">
+        Educação como ponte<br>real de <em>transformação.</em>
+      </h1>
+      <p class="hero-sub fade-up delay-2">
+        A Siaris Educação acredita que conhecimento transforma vidas — mas só quando há acesso real, profundidade e propósito. Não ensinamos conteúdo. Construímos caminhos.
+      </p>
+      <div class="hero-philosophy fade-up delay-3">
+        <div class="phil-item">
+          <div class="phil-dot"></div>
+          <div class="phil-text"><strong>Conhecimento construído</strong> — não transmitido. O aluno é agente ativo da própria transformação.</div>
+        </div>
+        <div class="phil-item">
+          <div class="phil-dot"></div>
+          <div class="phil-text"><strong>Curiosidade como método</strong> — o espanto genuíno diante do que não se sabia precede qualquer aprendizagem real.</div>
+        </div>
+        <div class="phil-item">
+          <div class="phil-dot"></div>
+          <div class="phil-text"><strong>Acesso com responsabilidade</strong> — porque aprendizado sem acesso não inclui, e acesso sem aprendizado não transforma. Os dois juntos, sempre.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right fade-up delay-2">
+      <div class="eco-label">Nosso ecossistema</div>
+      <div class="eco-grid">
+
+        <a href="openjourney.html" class="eco-card">
+          <div class="eco-card-icon blue">🌐</div>
+          <div class="eco-card-body">
+            <div class="eco-card-label">Idiomas online</div>
+            <div class="eco-card-name">Open Journey</div>
+            <div class="eco-card-desc">English Program · turmas de até 6 alunos</div>
+          </div>
+          <div class="eco-card-arrow">→</div>
+        </a>
+
+        <a href="flow-landing.html" class="eco-card">
+          <div class="eco-card-icon teal">🎮</div>
+          <div class="eco-card-body">
+            <div class="eco-card-label">Dinâmicas de fluência</div>
+            <div class="eco-card-name">Siaris Flow</div>
+            <div class="eco-card-desc">Speaking games e dinâmicas para aulas de inglês</div>
+          </div>
+          <div class="eco-card-arrow">→</div>
+        </a>
+
+        <div class="eco-card coming">
+          <div class="eco-card-icon amber">📖</div>
+          <div class="eco-card-body">
+            <div class="eco-card-label">Editorial</div>
+            <div class="eco-card-name">Inly Editora</div>
+            <div class="eco-card-desc">Materiais didáticos autorais</div>
+          </div>
+          <div class="eco-card-arrow">em breve</div>
+        </div>
+          <div class="eco-card-arrow">em breve</div>
+        </div>
+
+        <a href="openjourney.html#synaptix" class="eco-card">
+          <div class="eco-card-icon blue">⚡</div>
+          <div class="eco-card-body">
+            <div class="eco-card-label">Siaris Labs</div>
+            <div class="eco-card-name">Synaptix</div>
+            <div class="eco-card-desc">Repetição espaçada + shadowing · by Siaris</div>
+          </div>
+          <div class="eco-card-arrow">→</div>
+        </a>
+
+        <a href="openjourney.html#ppm" class="eco-card">
+          <div class="eco-card-icon amber">🔊</div>
+          <div class="eco-card-body">
+            <div class="eco-card-label">Siaris Labs</div>
+            <div class="eco-card-name">FonoBridge</div>
+            <div class="eco-card-desc">Treino fonético com IPA · by Siaris</div>
+          </div>
+          <div class="eco-card-arrow">→</div>
+        </a>
+
+        <div class="eco-card coming">
+          <div class="eco-card-icon blue">⬡</div>
+          <div class="eco-card-body">
+            <div class="eco-card-label">Siaris Labs</div>
+            <div class="eco-card-name">Kdemia</div>
+            <div class="eco-card-desc">Gestão dos alunos · tudo em um só lugar</div>
+          </div>
+          <div class="eco-card-arrow">em breve</div>
+        </div>
+
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FILOSOFIA -->
+<section class="philosophy-section" id="filosofia">
+  <div>
+    <div class="section-eyebrow">Nossa filosofia</div>
+    <h2 class="section-title">Aprenda algo que<br>você <em>não esperava.</em></h2>
+    <p class="section-sub">A Siaris foi fundada com uma convicção: o melhor aprendizado acontece quando o aluno descobre algo que não sabia que não sabia. E quando esse aprendizado pode mudar a vida de verdade — não como produto, mas como ponte.</p>
+  </div>
+  <div class="phil-pillars">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <div>
+        <div class="pillar-name">Ciência, não intuição</div>
+        <div class="pillar-text">Cada produto Siaris é fundamentado em pesquisas publicadas — de Ericsson a Krashen, de Ebbinghaus a Roediger. Não ensinamos do jeito que achamos que funciona. Ensinamos do jeito que a ciência prova que funciona.</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <div>
+        <div class="pillar-name">Senso crítico como objetivo</div>
+        <div class="pillar-text">Não formamos repetidores de conteúdo. Nossos métodos são desenhados para que o aluno questione, compare e construa o próprio entendimento — em inglês, em qualquer língua, em qualquer área.</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <div>
+        <div class="pillar-name">Acesso com responsabilidade</div>
+        <div class="pillar-text">Educação só transforma quando chega a quem precisa. Por isso a Siaris foi construída com acesso no centro — não como concessão, mas como princípio. O Programa Pontes, conduzido pelo Instituto Siaris, é a expressão mais concreta disso.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSSISTEMA COMPLETO -->
+<section class="ecosystem-section" id="ecossistema">
+  <div class="section-eyebrow">Ecossistema Siaris</div>
+  <h2 class="section-title">Uma filosofia,<br><em style="color:rgba(255,255,255,0.40);">múltiplos produtos.</em></h2>
+  <p class="section-sub">Cada produto do ecossistema Siaris compartilha a mesma base: aprendizagem baseada em ciência, foco no aprendiz adulto e compromisso com resultados reais.</p>
+
+  <div style="margin-bottom:24px;">
+    <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);font-weight:500;margin-bottom:6px;">Produtos educacionais</div>
+  </div>
+  <div class="eco-full-grid" id="sistemas">
+    <a href="openjourney.html" class="eco-full-card">
+      <div class="eco-full-label">Idiomas online</div>
+      <div class="eco-full-name">Open Journey</div>
+      <div class="eco-full-desc">Open Journey English Program para adultos. Método baseado em ciência, turmas de até 6 alunos. O começo de algo maior.</div>
+      <div class="eco-full-link">Conhecer o Open Journey →</div>
+    </a>
+
+    <div class="eco-full-card coming-soon">
+      <div class="eco-badge">Em breve</div>
+      <div class="eco-full-label">Editorial</div>
+      <div class="eco-full-name">Inly Editora</div>
+      <div class="eco-full-desc">Materiais didáticos autorais desenvolvidos com base nas pesquisas do Método Siaris. Conteúdo pensado para o aprendiz adulto de inglês.</div>
+      <div class="eco-full-link">Em desenvolvimento</div>
+    </div>
+
+
+
+        <a href="flow-landing.html" class="eco-full-card">
+      <div class="eco-full-label">Dinâmicas de fluência</div>
+      <div class="eco-full-name">Siaris Flow</div>
+      <div class="eco-full-desc">Speaking games, live challenges e dinâmicas interativas para aulas de inglês. Where Am I?, Squeeze It, Direction Race e mais — a fluência pela comunicação real, não pela memorização.</div>
+      <div class="eco-full-link">Conhecer o Siaris Flow →</div>
+    </a>
+
+    <div class="eco-full-card" style="grid-column:span 2;background:rgba(255,255,255,0.03);border-color:rgba(74,126,199,0.20);">
+      <div class="eco-full-label" style="color:#85B7EB;">Divisão de tecnologia</div>
+      <div class="eco-full-name">Siaris Labs</div>
+      <div class="eco-full-desc" style="margin-bottom:28px;">O braço tecnológico da Siaris — plataformas e sistemas que sustentam o ecossistema de aprendizagem. Tudo integrado, tudo com propósito.</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <a href="openjourney.html#synaptix" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:16px 18px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.10)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+          <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber-light);margin-bottom:6px;font-weight:500;">Aprendizado</div>
+          <div style="font-size:16px;font-weight:500;color:var(--white);margin-bottom:4px;">Synaptix</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5;">Repetição espaçada + shadowing</div>
+        </a>
+        <a href="openjourney.html#ppm" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:16px 18px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.10)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+          <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber-light);margin-bottom:6px;font-weight:500;">Fonética</div>
+          <div style="font-size:16px;font-weight:500;color:var(--white);margin-bottom:4px;">FonoBridge</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5;">Treino fonético com IPA</div>
+        </a>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:16px 18px;opacity:0.6;">
+          <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.30);margin-bottom:6px;font-weight:500;">Gestão · Em breve</div>
+          <div style="font-size:16px;font-weight:500;color:rgba(255,255,255,0.60);margin-bottom:4px;">Kdemia</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.30);line-height:1.5;">Tudo em um só lugar</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#pontes" class="eco-full-card" style="border-color:rgba(186,117,23,0.25);background:rgba(186,117,23,0.04);">
+      <div class="eco-full-label" style="color:var(--amber);">Iniciativa social</div>
+      <div class="eco-full-name">Programa Pontes</div>
+      <div class="eco-full-desc">Acesso ao aprendizado para quem não pode pagar — uma iniciativa do Instituto Siaris, sustentada pela própria comunidade. Porque educação só transforma quando chega a quem precisa.</div>
+      <div class="eco-full-link" style="color:var(--amber);">Conhecer o programa →</div>
+    </a>
+  </div>
+</section>
+
+<!-- MÉTODO TEASER -->
+<section class="method-teaser" id="metodo">
+  <div class="method-teaser-inner">
+    <div>
+      <div class="section-eyebrow">Método Siaris</div>
+      <h2 class="section-title">A ciência por trás<br>de <em>cada decisão.</em></h2>
+      <p class="section-sub">O Método Siaris não é uma coleção de atividades — é um sistema de prática deliberada aplicado à aquisição de inglês, onde cada componente foi desenhado para maximizar a qualidade do aprendizado.</p>
+      <div class="hero-btns">
+        <a href="openjourney.html#metodo" class="btn-primary">Ver o método completo</a>
+        <a href="openjourney.html" class="btn-ghost-navy">Conhecer o Open Journey</a>
+      </div>
+    </div>
+    <div class="method-badge-grid">
+      <div class="method-badge">
+        <div class="method-badge-tag">Prática deliberada</div>
+        <div class="method-badge-name">Ericsson, 1993</div>
+        <div class="method-badge-ref">Psychological Review</div>
+      </div>
+      <div class="method-badge">
+        <div class="method-badge-tag">Input compreensível</div>
+        <div class="method-badge-name">Krashen, 1982</div>
+        <div class="method-badge-ref">SLA Theory</div>
+      </div>
+      <div class="method-badge">
+        <div class="method-badge-tag">Repetição espaçada</div>
+        <div class="method-badge-name">Ebbinghaus, 1885</div>
+        <div class="method-badge-ref">Memory Research</div>
+      </div>
+      <div class="method-badge">
+        <div class="method-badge-tag">Efeito de testing</div>
+        <div class="method-badge-name">Roediger, 2006</div>
+        <div class="method-badge-ref">Psychological Science</div>
+      </div>
+      <div class="method-badge">
+        <div class="method-badge-tag">Noticing hypothesis</div>
+        <div class="method-badge-name">Schmidt, 1990</div>
+        <div class="method-badge-ref">Applied Linguistics</div>
+      </div>
+      <div class="method-badge">
+        <div class="method-badge-tag">Flipped learning</div>
+        <div class="method-badge-name">Bergmann, 2012</div>
+        <div class="method-badge-ref">ISTE/ASCD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Siaris<span>educação</span></div>
+      <div class="footer-tagline">Educação como ponte real de transformação — com acesso, profundidade e responsabilidade.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Ecossistema</h4>
+      <a href="openjourney.html">Open Journey</a>
+      <a href="#">Inly Editora</a>
+      <a href="flow-landing.html">Siaris Flow</a>
+      <a href="#pontes">Programa Pontes</a>
+    </div>
+    <div class="footer-col">
+      <h4>Siaris Labs</h4>
+      <a href="#">Synaptix</a>
+      <a href="#">FonoBridge</a>
+      <a href="#">Kdemia</a>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <a href="#filosofia">Filosofia</a>
+      <a href="#metodo">Método Siaris</a>
+      <a href="#pontes">Programa Pontes</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">E-mail</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Siaris Educação. Todos os direitos reservados.</div>
+    <div class="footer-badge">SCIARI · EST. 2025</div>
+  </div>
+</footer>
+
+</body>
+</html>
