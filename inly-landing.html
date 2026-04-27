@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Inly — Leitura em inglês que transforma</title>
+<meta name="description" content="Reader interativo para aprendizes de inglês. Livros, news adaptadas, vocabulário clicável, IPA e FonoBridge. Parte da Siaris Educação."/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream:    #F5EFE6;
+  --paper:    #FBF8F2;
+  --ink:      #1C1710;
+  --ink-soft: #4A4035;
+  --ink-mute: #9A8E80;
+  --orange:   #C4531A;
+  --orange2:  #E06030;
+  --orange-pale: #FAEAE2;
+  --gold:     #B8963E;
+  --gold-pale: #F7F0DE;
+  --border:   #E2D8CC;
+  --white:    #FFFFFF;
+  --shadow:   rgba(80,50,20,0.10);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TYPOGRAPHY ── */
+.display { font-family: 'Playfair Display', Georgia, serif; }
+.serif   { font-family: 'Playfair Display', Georgia, serif; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw; height: 64px;
+  background: rgba(245,239,230,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 500;
+  color: var(--ink); text-decoration: none;
+  display: flex; align-items: baseline; gap: 1px;
+}
+.nav-logo .i-letter {
+  color: var(--orange); font-style: italic;
+  font-weight: 700;
+}
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { font-size: 14px; color: var(--ink-soft); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--orange); color: var(--white) !important;
+  padding: 9px 20px; border-radius: 4px;
+  font-weight: 500; font-size: 14px;
+  transition: background .2s, transform .15s;
+}
+.nav-cta:hover { background: var(--orange2) !important; transform: translateY(-1px); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Paper texture via SVG noise */
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse 55% 60% at 75% 50%, rgba(196,83,26,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(184,150,62,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 6vw 80px 8vw;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  position: relative; z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--gold);
+  display: block;
+}
+
+.hero-logo-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 8vw, 96px);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.hero-logo-big .i-accent {
+  color: var(--orange);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.hero-tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 400; font-style: italic;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 36px;
+  letter-spacing: 0.01em;
+}
+
+.hero-desc {
+  font-size: 16px; line-height: 1.8;
+  color: rgba(255,255,255,0.55);
+  max-width: 420px;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+.hero-badges {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 40px;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.6);
+}
+.badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--orange); color: var(--white);
+  padding: 14px 28px; border-radius: 4px;
+  font-size: 15px; font-weight: 500;
+  text-decoration: none; display: inline-block;
+  transition: background .2s, transform .15s;
+  border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-primary:hover { background: var(--orange2); transform: translateY(-1px); }
+.btn-ghost-light {
+  background: transparent; color: rgba(255,255,255,0.65);
+  padding: 14px 24px; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.18);
+  font-size: 15px; font-weight: 400;
+  text-decoration: none; display: inline-block;
+  transition: border-color .2s, color .2s;
+}
+.btn-ghost-light:hover { border-color: rgba(255,255,255,0.45); color: var(--white); }
+
+/* ── HERO RIGHT — APP MOCKUP ── */
+.hero-right {
+  display: flex; align-items: center; justify-content: center;
+  padding: 80px 6vw;
+  position: relative; z-index: 2;
+}
+
+.app-mockup {
+  width: 100%;
+  max-width: 380px;
+  background: #FBF8F2;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 40px 80px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(255,255,255,0.08);
+  position: relative;
+}
+
+.mockup-topbar {
+  background: #FBF8F2;
+  border-bottom: 1px solid #E2D8CC;
+  padding: 14px 18px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.mockup-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 500; color: #1C1710;
+}
+.mockup-brand .i-o { color: #C4531A; font-style: italic; font-weight: 700; }
+.mockup-level-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #C4531A; background: #FAEAE2; border-radius: 3px; padding: 3px 8px;
+}
+
+.mockup-chapter-header {
+  padding: 18px 20px 14px;
+  background: linear-gradient(135deg, #1C1710 0%, #2E2416 100%);
+}
+.mockup-book-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; font-weight: 500; }
+.mockup-book-title { font-family: 'Playfair Display', serif; font-size: 16px; color: #fff; font-weight: 500; margin-bottom: 2px; }
+.mockup-chapter { font-size: 12px; color: rgba(255,255,255,0.45); }
+.mockup-progress { height: 2px; background: rgba(255,255,255,0.1); margin-top: 14px; border-radius: 1px; overflow: hidden; }
+.mockup-progress-fill { height: 100%; width: 35%; background: linear-gradient(90deg, #C4531A, #E8B84B); }
+
+.mockup-body { padding: 18px 20px; }
+.mockup-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; line-height: 1.85;
+  color: #1C1710;
+}
+.mockup-word-hl {
+  color: #C4531A; font-weight: 500;
+  border-bottom: 1.5px solid rgba(196,83,26,0.35);
+  cursor: pointer;
+  position: relative;
+}
+.mockup-word-hl.gold { color: #B8963E; border-color: rgba(184,150,62,0.35); }
+
+.mockup-popup {
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  background: #1C1710; border-radius: 8px;
+  padding: 10px 14px; min-width: 160px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+.popup-ipa { font-size: 13px; color: #E8B84B; margin-bottom: 4px; letter-spacing: 0.02em; }
+.popup-fonobridge { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 6px; font-weight: 500; }
+.popup-translation {
+  font-size: 12px; color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.05);
+  padding: 4px 8px; border-radius: 3px;
+  display: flex; align-items: center; gap: 6px;
+}
+.popup-eye { font-size: 10px; opacity: 0.5; }
+
+.mockup-divider { height: 1px; background: #E2D8CC; margin: 14px 0; }
+
+.mockup-news-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9A8E80; margin-bottom: 10px; }
+.mockup-news-card {
+  background: #F5EFE6; border-radius: 8px; padding: 12px 14px;
+  border: 1px solid #E2D8CC;
+}
+.mockup-news-level { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C4531A; margin-bottom: 4px; }
+.mockup-news-headline { font-family: 'Playfair Display', serif; font-size: 13px; color: #1C1710; line-height: 1.4; }
+.mockup-news-meta { font-size: 11px; color: #9A8E80; margin-top: 6px; }
+
+/* ── SECTION BASE ── */
+section { padding: 100px 8vw; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--orange);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 400; line-height: 1.15;
+  color: var(--ink); margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+.section-title em { font-style: italic; color: var(--ink-soft); }
+.section-sub {
+  font-size: 17px; line-height: 1.8;
+  color: var(--ink-soft); max-width: 520px;
+  font-weight: 300;
+}
+
+/* ── FEATURES ── */
+#features { background: var(--paper); }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 56px;
+}
+.feature-item {
+  background: var(--paper);
+  padding: 40px 32px;
+  transition: background .2s;
+}
+.feature-item:hover { background: var(--gold-pale); }
+.feature-icon {
+  width: 44px; height: 44px;
+  background: var(--orange-pale);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 20px;
+}
+.feature-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 500;
+  color: var(--ink); margin-bottom: 10px;
+}
+.feature-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+
+/* ── BOOKS ── */
+#books { background: var(--cream); }
+.books-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px; }
+.book-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px 28px;
+  display: flex; gap: 24px;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.book-card:hover {
+  border-color: rgba(196,83,26,0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px var(--shadow);
+}
+.book-spine {
+  width: 56px; flex-shrink: 0;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  min-height: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.book-spine::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: rgba(0,0,0,0.15);
+}
+.spine-bridges { background: linear-gradient(160deg, #2A4A7A, #1B3A6B); }
+.spine-horizons { background: linear-gradient(160deg, #4A6B3A, #2E4A20); }
+.book-info { flex: 1; }
+.book-series {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--orange); margin-bottom: 6px;
+}
+.book-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 500;
+  color: var(--ink); margin-bottom: 8px; line-height: 1.25;
+}
+.book-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 14px; }
+.book-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.book-tag {
+  font-size: 11px; font-weight: 500;
+  color: var(--ink-mute);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 3px; padding: 3px 9px;
+}
+.book-coming {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 14px;
+}
+.book-coming::before { content: ''; width: 16px; height: 1px; background: var(--gold); display: block; }
+
+/* ── NEWS ── */
+#news { background: var(--paper); }
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+.news-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 22px;
+  transition: border-color .2s, transform .2s;
+  position: relative;
+  overflow: hidden;
+}
+.news-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.news-card.a1::before { background: linear-gradient(90deg, #4A7EC7, #85B7EB); }
+.news-card.b1::before { background: linear-gradient(90deg, #C4531A, #E8B84B); }
+.news-card.b2::before { background: linear-gradient(90deg, #2E8B5A, #52C47A); }
+.news-card:hover { border-color: rgba(196,83,26,0.25); transform: translateY(-3px); }
+.news-level {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.news-level.a1-color { color: #4A7EC7; }
+.news-level.b1-color { color: #C4531A; }
+.news-level.b2-color { color: #2E8B5A; }
+.news-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 500;
+  color: var(--ink); line-height: 1.35; margin-bottom: 10px;
+}
+.news-excerpt { font-size: 13px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 14px; }
+.news-meta { font-size: 11px; color: var(--ink-mute); display: flex; gap: 12px; }
+.news-adapted {
+  font-size: 11px; font-weight: 500; color: var(--orange);
+  background: var(--orange-pale); border-radius: 3px;
+  padding: 2px 8px; display: inline-block; margin-top: 10px;
+}
+
+/* ── CLUB / FEATURES EXTRA ── */
+#club { background: var(--ink); padding: 100px 8vw; }
+.club-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.club-left .section-eyebrow { color: var(--gold); }
+.club-left .section-title { color: var(--white); }
+.club-left .section-sub { color: rgba(255,255,255,0.5); margin-bottom: 40px; }
+.club-features { display: flex; flex-direction: column; gap: 20px; }
+.club-feature {
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.club-feature-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0; margin-top: 2px;
+}
+.club-feature-title { font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+.club-feature-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+.club-right {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.club-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 24px 20px;
+  transition: background .2s;
+}
+.club-card:hover { background: rgba(255,255,255,0.07); }
+.club-card-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+.club-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 500;
+  color: var(--white); margin-bottom: 6px;
+}
+.club-card-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+.club-card.span2 { grid-column: span 2; }
+.club-soon { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: 10px; display: block; }
+
+/* ── ECOSYSTEM ── */
+#ecosystem { background: var(--cream); }
+.eco-strip {
+  display: flex; align-items: center; gap: 0;
+  background: var(--paper); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden; margin-top: 40px;
+}
+.eco-item {
+  flex: 1; padding: 22px 18px; text-align: center;
+  border-right: 1px solid var(--border);
+  transition: background .2s;
+}
+.eco-item:last-child { border-right: none; }
+.eco-item:hover { background: var(--gold-pale); }
+.eco-item.active { background: var(--orange-pale); }
+.eco-item-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 500; color: var(--ink); }
+.eco-item.active .eco-item-name { color: var(--orange); }
+.eco-item-label { font-size: 11px; color: var(--ink-mute); margin-top: 4px; }
+
+/* ── CTA / NOTIFY ── */
+#notify {
+  background: var(--paper);
+  padding: 100px 8vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#notify::before {
+  content: '';
+  position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(ellipse, rgba(196,83,26,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.notify-inner { max-width: 560px; margin: 0 auto; position: relative; z-index: 1; }
+.notify-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px; font-weight: 400;
+  color: var(--ink); margin-bottom: 8px;
+}
+.notify-logo .i-letter { color: var(--orange); font-style: italic; font-weight: 700; }
+.notify-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 20px;
+  color: var(--ink-soft); margin-bottom: 20px;
+}
+.notify-desc { font-size: 16px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 40px; font-weight: 300; }
+.notify-form {
+  display: flex; gap: 10px; max-width: 420px;
+  margin: 0 auto 16px; flex-wrap: wrap;
+}
+.notify-input {
+  flex: 1; min-width: 200px;
+  padding: 13px 18px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 15px; font-family: 'DM Sans', sans-serif;
+  background: var(--white); color: var(--ink);
+  outline: none; transition: border-color .2s;
+}
+.notify-input:focus { border-color: var(--orange); }
+.notify-input::placeholder { color: var(--ink-mute); }
+.notify-btn {
+  background: var(--orange); color: var(--white);
+  padding: 13px 24px; border-radius: 4px;
+  font-size: 15px; font-weight: 500;
+  border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.notify-btn:hover { background: var(--orange2); }
+.notify-success {
+  display: none;
+  color: var(--orange); font-weight: 500; font-size: 15px;
+  padding: 12px; text-align: center;
+}
+.notify-note { font-size: 13px; color: var(--ink-mute); }
+.notify-oj {
+  margin-top: 32px; padding-top: 28px;
+  border-top: 1px solid var(--border);
+  font-size: 14px; color: var(--ink-soft); line-height: 1.7;
+}
+.notify-oj strong { color: var(--orange); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 48px 8vw 28px;
+}
+.footer-top {
+  display: flex; justify-content: space-between;
+  gap: 40px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 500; color: var(--white);
+  margin-bottom: 10px;
+}
+.footer-logo .i-letter { color: var(--orange); font-style: italic; font-weight: 700; }
+.footer-tagline { font-size: 14px; color: rgba(255,255,255,0.3); max-width: 200px; line-height: 1.65; }
+.footer-col h4 { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 14px; font-weight: 500; }
+.footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.48); text-decoration: none; margin-bottom: 10px; transition: color .2s; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 22px;
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.22); }
+.footer-siaris { font-size: 12px; color: rgba(255,255,255,0.22); }
+
+/* ── REVEAL ANIMATION ── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+.reveal-d4 { transition-delay: .4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  #hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 60px 6vw 40px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .hero-right { padding: 40px 6vw 60px; }
+  .app-mockup { max-width: 340px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .books-grid { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .club-inner { grid-template-columns: 1fr; gap: 48px; }
+  .club-right { grid-template-columns: 1fr 1fr; }
+  .eco-strip { flex-direction: column; }
+  .eco-item { border-right: none; border-bottom: 1px solid var(--border); }
+  .eco-item:last-child { border-bottom: none; }
+  nav .nav-links { display: none; }
+  section { padding: 70px 6vw; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span class="i-letter">i</span>nly</a>
+  <div class="nav-links">
+    <a href="#features">O reader</a>
+    <a href="#books">Livros</a>
+    <a href="#news">News</a>
+    <a href="#club">Clube</a>
+    <a href="index.html">← Siaris</a>
+  </div>
+  <a href="#notify" class="nav-cta">Quero acesso</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Inly Editora · Siaris Educação</div>
+    <div class="hero-logo-big"><span class="i-accent">i</span>nly</div>
+    <div class="hero-tagline">Read deeper. Learn further.</div>
+    <p class="hero-desc">Um reader interativo para aprendizes de inglês que levam a sério a leitura — e o aprendizado. Livros, news adaptadas por nível, vocabulário clicável e pronúncia real.</p>
+    <div class="hero-badges">
+      <span class="badge"><span class="badge-dot"></span>IPA UK · US</span>
+      <span class="badge"><span class="badge-dot"></span>FonoBridge</span>
+      <span class="badge"><span class="badge-dot"></span>Tradução escondida</span>
+      <span class="badge"><span class="badge-dot"></span>Áudio por capítulo</span>
+      <span class="badge"><span class="badge-dot"></span>News por nível</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#notify" class="btn-primary">Quero ser avisado</a>
+      <a href="#books" class="btn-ghost-light">Ver os livros</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="app-mockup">
+      <div class="mockup-topbar">
+        <div class="mockup-brand"><span class="i-o">i</span>nly</div>
+        <div class="mockup-level-tag">Bridges 1</div>
+      </div>
+
+      <div class="mockup-chapter-header">
+        <div class="mockup-book-label">Em leitura</div>
+        <div class="mockup-book-title">The Locked Room Riddle</div>
+        <div class="mockup-chapter">Chapter 1 — The Discovery</div>
+        <div class="mockup-progress"><div class="mockup-progress-fill"></div></div>
+      </div>
+
+      <div class="mockup-body">
+        <div class="mockup-text">
+          The old <span class="mockup-word-hl" style="position:relative;">
+            mansion
+            <div class="mockup-popup">
+              <div class="popup-ipa">/ˈmæn.ʃən/</div>
+              <div class="popup-fonobridge">MÆN-shon</div>
+              <div class="popup-translation"><span class="popup-eye">👁</span> mansão, casarão</div>
+            </div>
+          </span> had been <span class="mockup-word-hl gold">abandoned</span> for years. No one dared enter — until the letter arrived.
+        </div>
+
+        <div class="mockup-divider"></div>
+
+        <div class="mockup-news-label">Inly News · hoje</div>
+        <div class="mockup-news-card">
+          <div class="mockup-news-level">A2 · Bridges</div>
+          <div class="mockup-news-headline">Scientists discover new species deep in the Amazon rainforest</div>
+          <div class="mockup-news-meta">3 min · 420 words · adapted</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="reveal">
+    <div class="section-eyebrow">O reader</div>
+    <h2 class="section-title">Ler em inglês com<br><em>inteligência e profundidade.</em></h2>
+    <p class="section-sub">Cada palavra é uma porta. O Inly abre essa porta sem interromper o fluxo da leitura.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-item reveal reveal-d1">
+      <div class="feature-icon">👆</div>
+      <div class="feature-title">Vocabulário clicável</div>
+      <div class="feature-desc">Toque em qualquer palavra e veja IPA britânico e americano, notação FonoBridge e tradução escondida — que você revela só quando quiser.</div>
+    </div>
+    <div class="feature-item reveal reveal-d2">
+      <div class="feature-icon">🔊</div>
+      <div class="feature-title">Pronúncia real</div>
+      <div class="feature-desc">Cada capítulo tem áudio para acompanhar a leitura. Ouça a pronúncia britânica e americana de qualquer palavra com um toque.</div>
+    </div>
+    <div class="feature-item reveal reveal-d3">
+      <div class="feature-icon">📰</div>
+      <div class="feature-title">News adaptadas por nível</div>
+      <div class="feature-desc">Notícias reais reescritas por nível de inglês — do Foundation ao Horizons. Vocabulário controlado, contexto real, leitura que faz sentido.</div>
+    </div>
+    <div class="feature-item reveal reveal-d1">
+      <div class="feature-icon">🔤</div>
+      <div class="feature-title">FonoBridge integrado</div>
+      <div class="feature-desc">O sistema fonético da Siaris dentro do reader. Aprenda a pronunciar como você aprende a ler — com notação adaptada ao seu nível.</div>
+    </div>
+    <div class="feature-item reveal reveal-d2">
+      <div class="feature-icon">🌓</div>
+      <div class="feature-title">Modo claro e escuro</div>
+      <div class="feature-desc">Interface elegante nos dois modos. Leia no sofá à noite ou com luz do dia — a experiência é sempre confortável e bonita.</div>
+    </div>
+    <div class="feature-item reveal reveal-d3">
+      <div class="feature-icon">📚</div>
+      <div class="feature-title">Biblioteca por nível</div>
+      <div class="feature-desc">Livros organizados por série — Bridges, Horizons — com progressão pedagógica pensada. Cada livro é um passo real no seu inglês.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books">
+  <div class="reveal">
+    <div class="section-eyebrow">Biblioteca</div>
+    <h2 class="section-title">Histórias escritas<br><em>para aprender de verdade.</em></h2>
+    <p class="section-sub">Ficção envolvente com vocabulário pedagógico. Cada livro foi desenvolvido para um nível específico — sem simplificação forçada, sem complexidade desnecessária.</p>
+  </div>
+  <div class="books-grid">
+
+    <div class="book-card reveal reveal-d1">
+      <div class="book-spine spine-bridges">📖</div>
+      <div class="book-info">
+        <div class="book-series">Bridges 1 · Em leitura</div>
+        <div class="book-title">The Locked Room Riddle</div>
+        <div class="book-desc">Um mistério numa mansão abandonada. Cartas antigas, segredos de família e uma pergunta que ninguém consegue responder. Vocabulário controlado para B1, narração em primeira pessoa.</div>
+        <div class="book-tags">
+          <span class="book-tag">Mistério</span>
+          <span class="book-tag">B1</span>
+          <span class="book-tag">8 capítulos</span>
+          <span class="book-tag">Áudio incluso</span>
+        </div>
+        <div class="book-coming">Capítulo 1 disponível</div>
+      </div>
+    </div>
+
+    <div class="book-card reveal reveal-d2">
+      <div class="book-spine spine-horizons">🌿</div>
+      <div class="book-info">
+        <div class="book-series">Horizons 1 · Em desenvolvimento</div>
+        <div class="book-title">The Cartographer's Daughter</div>
+        <div class="book-desc">Uma jovem herda os mapas do pai — e a missão de completar a última expedição que ele nunca terminou. Aventura e exploração para quem já tem fluência, quer ir além.</div>
+        <div class="book-tags">
+          <span class="book-tag">Aventura</span>
+          <span class="book-tag">B2</span>
+          <span class="book-tag">Em escrita</span>
+        </div>
+        <div class="book-coming">Em breve</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="reveal">
+    <div class="section-eyebrow">Inly News</div>
+    <h2 class="section-title">O mundo em inglês,<br><em>no seu nível.</em></h2>
+    <p class="section-sub">Notícias reais adaptadas por nível linguístico. Mesmo acontecimento, vocabulário diferente. Leia o que acontece no mundo enquanto aprende.</p>
+  </div>
+  <div class="news-grid">
+
+    <div class="news-card a1 reveal reveal-d1">
+      <div class="news-level a1-color">Foundation · A2</div>
+      <div class="news-headline">Scientists Find New Animal in Amazon Forest</div>
+      <div class="news-excerpt">Researchers in Brazil discovered a small mammal that had never been seen before. The animal lives near rivers and is very shy around humans.</div>
+      <div class="news-meta"><span>2 min</span><span>280 words</span></div>
+      <div class="news-adapted">Adaptada para A2</div>
+    </div>
+
+    <div class="news-card b1 reveal reveal-d2">
+      <div class="news-level b1-color">Bridges · B1</div>
+      <div class="news-headline">New Species Discovered in Amazon: What Scientists Are Saying</div>
+      <div class="news-excerpt">A team of researchers from three universities announced the discovery of an unknown mammal species in the Brazilian Amazon — the first in over a decade in the region.</div>
+      <div class="news-meta"><span>4 min</span><span>420 words</span></div>
+      <div class="news-adapted">Adaptada para B1</div>
+    </div>
+
+    <div class="news-card b2 reveal reveal-d3">
+      <div class="news-level b2-color">Horizons · B2</div>
+      <div class="news-headline">Amazon Discovery Challenges Assumptions About Biodiversity Mapping</div>
+      <div class="news-excerpt">The identification of a previously undocumented mammal species in a well-studied Amazonian corridor has prompted researchers to reconsider the completeness of current biodiversity surveys.</div>
+      <div class="news-meta"><span>6 min</span><span>620 words</span></div>
+      <div class="news-adapted">Adaptada para B2</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLUB -->
+<section id="club" style="padding:100px 8vw">
+  <div class="club-inner">
+    <div class="club-left">
+      <div class="section-eyebrow">Experiências exclusivas</div>
+      <h2 class="section-title" style="color:var(--white)">Além da leitura.<br><em style="color:rgba(255,255,255,0.4)">Uma comunidade.</em></h2>
+      <p class="section-sub">Para alunos do Open Journey, o Inly é mais do que um reader — é onde a leitura encontra a aula.</p>
+      <div class="club-features">
+        <div class="club-feature reveal">
+          <div class="club-feature-icon">🎓</div>
+          <div>
+            <div class="club-feature-title">Incluso no Open Journey</div>
+            <div class="club-feature-desc">Alunos do English Program têm acesso automático. A leitura é parte do método — não um extra.</div>
+          </div>
+        </div>
+        <div class="club-feature reveal reveal-d1">
+          <div class="club-feature-icon">📖</div>
+          <div>
+            <div class="club-feature-title">Material didático integrado</div>
+            <div class="club-feature-desc">Os livros do Inly são desenvolvidos pela mesma equipe que escreve o material do Open Journey. Vocabulário alinhado, progressão coordenada.</div>
+          </div>
+        </div>
+        <div class="club-feature reveal reveal-d2">
+          <div class="club-feature-icon">🏛️</div>
+          <div>
+            <div class="club-feature-title">Também como livro físico</div>
+            <div class="club-feature-desc">A Inly Editora planeja lançar edições físicas dos títulos — para quem ama papel tanto quanto tela.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="club-right reveal">
+      <div class="club-card">
+        <span class="club-card-icon">🕵️</span>
+        <div class="club-card-title">Acerte o Final</div>
+        <div class="club-card-desc">Leia o livro, junte pistas, debata com a turma e tente adivinhar como a história termina — antes de ler o último capítulo.</div>
+        <span class="club-soon">Em breve</span>
+      </div>
+      <div class="club-card">
+        <span class="club-card-icon">☕</span>
+        <div class="club-card-title">Clube do Livro</div>
+        <div class="club-card-desc">Encontros ao vivo para discutir os livros em inglês. Opinião, vocabulário, debate — fluência pelo que você acabou de ler.</div>
+        <span class="club-soon">Em breve</span>
+      </div>
+      <div class="club-card span2">
+        <span class="club-card-icon">🌍</span>
+        <div class="club-card-title">News ao vivo na aula</div>
+        <div class="club-card-desc">O professor usa a mesma notícia da semana — você já leu no Inly, a turma discute ao vivo. Input antes da aula, output durante.</div>
+        <span class="club-soon">Em breve</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem">
+  <div class="reveal" style="text-align:center;margin-bottom:40px">
+    <div class="section-eyebrow" style="text-align:center">Ecossistema Siaris</div>
+    <h2 class="section-title" style="text-align:center">O Inly não está sozinho.</h2>
+    <p class="section-sub" style="margin:0 auto;text-align:center">Parte do ecossistema Siaris — onde cada produto se conecta ao próximo.</p>
+  </div>
+  <div class="eco-strip reveal">
+    <div class="eco-item" style="cursor:pointer" onclick="location.href='openjourney.html'">
+      <div class="eco-item-name">Synaptix</div>
+      <div class="eco-item-label">Revisão · SRS</div>
+    </div>
+    <div class="eco-item active">
+      <div class="eco-item-name" style="font-style:italic"><span style="color:var(--orange);font-weight:700">i</span>nly</div>
+      <div class="eco-item-label">Leitura · Editora</div>
+    </div>
+    <div class="eco-item" onclick="location.href='openjourney.html'" style="cursor:pointer">
+      <div class="eco-item-name">FonoBridge</div>
+      <div class="eco-item-label">Fonética · IPA</div>
+    </div>
+    <div class="eco-item" onclick="location.href='flow-landing.html'" style="cursor:pointer">
+      <div class="eco-item-name">Siaris Flow</div>
+      <div class="eco-item-label">Fluência · Aula</div>
+    </div>
+    <div class="eco-item">
+      <div class="eco-item-name">Kdemi</div>
+      <div class="eco-item-label">Gestão · Escola</div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTIFY -->
+<section id="notify">
+  <div class="notify-inner">
+    <div class="notify-logo reveal"><span class="i-letter">i</span>nly</div>
+    <div class="notify-tagline reveal">Leitura que transforma.</div>
+    <p class="notify-desc reveal">O Inly está sendo finalizado com cuidado. Seja avisado quando abrir — e tenha acesso antecipado antes do lançamento oficial.</p>
+    <div id="notify-form-wrap" class="reveal">
+      <form class="notify-form" onsubmit="handleNotify(event)" style="flex-direction:column;align-items:stretch;gap:10px;max-width:380px;margin:0 auto 16px;">
+        <input type="text" class="notify-input" placeholder="Seu nome" id="notify-name" style="width:100%"/>
+        <input type="email" class="notify-input" placeholder="seu@email.com" required id="notify-email" style="width:100%"/>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div style="flex-shrink:0;background:var(--cream);border:1px solid var(--border);border-radius:4px;padding:13px 12px;font-size:14px;color:var(--ink-soft);white-space:nowrap;">🇧🇷 +55</div>
+          <input type="tel" class="notify-input" placeholder="(11) 99999-9999" id="notify-whatsapp" style="width:100%" oninput="maskPhone(this)"/>
+        </div>
+        <button type="submit" class="notify-btn" style="width:100%;padding:14px;">Quero ser avisado</button>
+      </form>
+      <div class="notify-success" id="notify-success">✓ Anotado! Você será avisado no lançamento.</div>
+      <p class="notify-note">Sem spam. Você será contatado pelo WhatsApp quando o Inly abrir.</p>
+    </div>
+    <div class="notify-oj reveal">
+      <strong>Aluno do Open Journey?</strong> Você já terá acesso automático quando o Inly lançar —
+      o reader é incluso no seu programa.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo"><span class="i-letter">i</span>nly</div>
+      <div class="footer-tagline">Um reader para quem leva o inglês — e a leitura — a sério.</div>
+    </div>
+    <div class="footer-col">
+      <h4>O produto</h4>
+      <a href="#features">O reader</a>
+      <a href="#books">Livros</a>
+      <a href="#news">Inly News</a>
+      <a href="#club">Clube do Livro</a>
+    </div>
+    <div class="footer-col">
+      <h4>Ecossistema</h4>
+      <a href="index.html">Siaris Educação</a>
+      <a href="openjourney.html">Open Journey</a>
+      <a href="flow-landing.html">Siaris Flow</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">E-mail</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Inly Editora · Siaris Educação</div>
+    <div class="footer-siaris">Parte do ecossistema Siaris</div>
+  </div>
+</footer>
+
+<script>
+// ── SUPABASE ──
+const { createClient } = supabase;
+const db = createClient(
+  'https://ersgszrliqrrobipqaed.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVyc2dzenJsaXFycm9iaXBxYWVkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwOTk1MjgsImV4cCI6MjA4ODY3NTUyOH0.zzIb7dMQYJ9B4PxtbNmGF3i5qH8wkFM-E92KkFKWDc4'
+);
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── NAV SHADOW ──
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow = window.scrollY > 30 ? '0 2px 20px rgba(80,50,20,0.1)' : 'none';
+});
+
+// ── PHONE MASK ──
+function maskPhone(input) {
+  let v = input.value.replace(/\D/g, '').slice(0, 11);
+  if (v.length <= 2) v = v.replace(/(\d{0,2})/, '($1');
+  else if (v.length <= 7) v = v.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+  else v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+  input.value = v;
+}
+
+// ── NOTIFY FORM ──
+async function handleNotify(e) {
+  e.preventDefault();
+  const email = document.getElementById('notify-email').value.trim();
+  const btn = document.querySelector('.notify-btn');
+  btn.textContent = 'Salvando...';
+  btn.disabled = true;
+
+  try {
+    const name = document.getElementById('notify-name').value.trim();
+    const whatsapp = document.getElementById('notify-whatsapp').value.replace(/\D/g,'');
+
+    const { error } = await db.from('inly_waitlist').insert({
+      name: name || null,
+      email,
+      whatsapp: whatsapp || null,
+      source: 'inly-landing',
+      created_at: new Date().toISOString()
+    });
+
+    if (error && error.code === '23505') {
+      // Email já cadastrado — trata como sucesso silencioso
+    } else if (error) {
+      throw error;
+    }
+
+    document.querySelector('.notify-form').style.display = 'none';
+    document.getElementById('notify-success').style.display = 'block';
+
+  } catch (err) {
+    console.error('Erro ao salvar email:', err);
+    btn.textContent = 'Avise-me';
+    btn.disabled = false;
+    btn.style.background = '#c0392b';
+    btn.textContent = 'Erro — tente novamente';
+    setTimeout(() => {
+      btn.style.background = '';
+      btn.textContent = 'Avise-me';
+    }, 3000);
+  }
+}
+</script>
+</body>
+</html>
